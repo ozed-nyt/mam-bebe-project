@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mama Bebe Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpg" href="download.jpg">
+</head>
+<body class="mamawe">
+<header class="header">
+    <div class="logo-container">
+        <img src="download.jpg" alt="Mama Bebe Shop Logo" class="logo">
+        <h1><a href="index.html">Mama Bebe Shop</a></h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="contact-section">
+    <h2>Contact Us</h2>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p><strong>Phone:</strong> +250 79 33 555 19</p>
+            <p><strong>Email:</strong> geofreyimanirambona@gmail.com</p>
+            <p><strong>Location:</strong> Kigali, Rwanda</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Message</h3>
+            <form id="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="6" required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Mama Bebe Shop • Kigali, Rwanda</p>
+    <p>Contact: +250 79 33 555 19 • geofreyimanirambona@gmail.com</p>
+            <marquee behavior="" direction="">mama bebe shop we are happy for you enjoy your day's with us!!</marquee>
+            <nav>
+                <a href="product.html">saw new one!!</a>
+            </nav>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    // Form submission to localStorage (for inbox)
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nameInput = this.querySelector('input[type="text"]');
+        const emailInput = this.querySelector('input[type="email"]');
+        const messageInput = this.querySelector('textarea');
+        
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const message = messageInput.value.trim();
+        
+        if (!name || !email || !message) {
+            alert("Please fill all fields");
+            return;
+        }
+        
+        let messages = JSON.parse(localStorage.getItem('inboxMessages')) || [];
+        messages.push({
+            id: Date.now(),
+            date: new Date().toLocaleString(),
+            name, email, message
+        });
+        localStorage.setItem('inboxMessages', JSON.stringify(messages));
+        
+        alert("Message sent! Thank you.");
+        this.reset();
+    });
+</script>
+</body>
+</html>

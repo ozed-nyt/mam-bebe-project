@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/jpg" href="download.jpg">
+</head>
+<body>
+     <header class="header">
+        <div class="logo-container">
+         <img src="download.jpg" alt="mama bebe shop" class="logo"/>
+         <h1><a href="index.html">Mama Bebe Shop</a></h1>
+        </div>
+        <nav>
+            <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="contact.html">Contact</a>
+    </nav> 
+        </nav>
+    </header>
+    <section class="cart-section">
+    <h2>Your Cart</h2>
+    <div id="cart-items" class="cart-items-container"></div>
+
+    <div class="cart-total">
+        <h3>Total: <span id="cart-total">0 FRW</span></h3>
+        <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
+    </div>
+        <div class="cart-actions" id="cart-actions" style="display:none;">
+        <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+    <div class="cart-checkout" id="checkout-form" style="display:none; margin-top:2rem; padding:1.5rem; background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h3>Complete Your Order</h3>
+    
+    <form id="payment-form">
+        <label>Full Name</label>
+        <input type="text" id="buyer-name" placeholder="Your name" required>
+        
+        <label>Phone Number (for MoMo/Airtel)</label>
+        <input type="tel" id="buyer-phone" placeholder="07X XXX XXX" pattern="07[0-9]{2} [0-9]{3} [0-9]{3}" required>
+        
+        <label>Payment Method</label>
+        <select id="payment-method" required>
+            <option value="">Choose method</option>
+            <option value="mtn_momo">MTN MoMo</option>
+            <option value="airtel_money">Airtel Money</option>
+            <option value="cod">Cash on Delivery</option>
+        </select>
+        
+        <div id="momo-fields" style="display:none; margin-top:1rem;">
+            <small>We'll send a prompt to your phone (demo only)</small>
+        </div>
+        
+        <button type="submit" class="pay-now-btn">Pay Now – Confirm Order</button>
+    </form>
+    
+    <div id="payment-result" style="margin-top:1.5rem; font-weight:bold;"></div>
+</div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Mama Bebe Shop • Kigali, Rwanda</p>
+    <p>Contact: +250 79 33 555 19 • geofreyimanirambona@gmail.com</p>
+            <marquee behavior="" direction="">mama bebe shop we are happy for you enjoy your day's with us!!</marquee>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Show checkout form when cart has items
+function showCheckout() {
+    const checkout = document.getElementById('checkout-form');
+    const hasItems = cart.length > 0;
+    checkout.style.display = hasItems ? 'block' : 'none';
+}
+
+// Call after displayCart()
+displayCart = (function(original) {
+    return function() {
+        original();
+        showCheckout();
+    };
+})(displayCart);
+
+</script>
+
+</body>
+</html>

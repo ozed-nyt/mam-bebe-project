@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin - Mama Bebe Shop</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="icon" type="image/jpg" href="download.jpg"/>
+</head>
+<body class="wowe ">
+    
+    <header class="mujyosi">
+        <div class="mama">
+         <img src="download.jpg" alt="mama bebe shop" class="oshakur"/>
+         <h1><a href="index.html">Mama Bebe Shop</a></h1>
+        </div>
+        <nav>
+            <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="contact.html">Contact</a>
+    </nav> 
+
+<div class="admin-container">
+    <!-- Login -->
+    <div id="login-screen" class="admin-card">
+        <h2>Admin Login</h2>
+        <input type="password" id="admin-password" placeholder="Enter admin password" />
+        <button onclick="loginAdmin()">Login</button>
+        <p style="font-size:0.9rem; margin-top:10px; color:#666;"> your password hint is <strong>admin 123</strong></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="admin-dashboard" class="admin-card" style="display:none;">
+        <div class="admin-header">
+            <h2>Admin Panel</h2>
+            <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
+        </div>
+
+        <div class="add-product-form">
+            <h3>Add New Product</h3>
+            <input id="product-name" placeholder="Product Name" required>
+            <input id="product-price" type="number" placeholder="Price (FRW)" required>
+            <input id="product-image-file" type="file" accept="image/*">
+            <div id="preview" style="margin:15px 0; text-align:center; min-height:140px;">
+                <img id="preview-img" style="max-width:220px; max-height:220px; border-radius:8px; display:none;" alt="Preview">
+                <small id="preview-text" style="color:#777;">No image selected</small>
+            </div>
+            <textarea id="product-desc" placeholder="Description (optional)" rows="3"></textarea>
+            <button onclick="addProduct()">Add</button>
+        </div>
+
+        <div class="current-products">
+            <h3>Current Products (<span id="product-count">0</span>)</h3>
+            <div id="admin-product-list"></div>
+        </div>
+
+        <div class="inbox-section">
+            <h3>Inbox Messages (<span id="message-count">0</span>)</h3>
+            <div id="admin-message-list"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    const ADMIN_PASSWORD = "ozed";
+
+    function loginAdmin() {
+        const input = document.getElementById('admin-password').value;
+        if (input === ADMIN_PASSWORD) {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-dashboard').style.display = 'block';
+            loadAdminProducts();
+            loadInbox();
+        } else {
+            alert("Wrong password! ty again please");
+        }
+    }
+
+    function logoutAdmin() {
+        document.getElementById('login-screen').style.display = 'block';
+        document.getElementById('admin-dashboard').style.display = 'none';
+        document.getElementById('admin-password').value = '';
+    }
+
+    // Preview
+    document.getElementById('product-image-file').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = document.getElementById('preview-img');
+            img.src = ev.target.result;
+            img.style.display = 'block';
+            document.getElementById('preview-text').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    };
+
+    // Add product
+    function addProduct() {
+        const name = document.getElementById('product-name').value.trim();
+        const price = document.getElementById('product-price').value. trim();
+        const desc = document.getElementById('product-desc').value.trim();
+        const file = document.getElementById('product-image-file').files[0];
+
+        if (!name || !price || !file ) return alert("Name & price required");
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => saveProduct(name, price, e.target.result, desc);
+            reader.readAsDataURL(file);
+        } else {
+            saveProduct(name, price, "download (1).jpg", desc);
+        }
+    }
+
+    function saveProduct(name, price, image, desc) {
+        let products = JSON.parse(localStorage.getItem('allProducts')) || [];
+        products.push({ name, price, image, desc });
+        localStorage.setItem('allProducts', JSON.stringify(products));
+        alert(name + " added");
+        document.querySelectorAll('#product-name, #product-price, #product-desc, #product-image-file').forEach(el => el.value = '');
+        document.getElementById('preview-img').style.display = 'none';
+        document.getElementById('preview-text').style.display = '';
+        loadAdminProducts();
+    }
+
+    function loadAdminProducts() {
+        const products = JSON.parse(localStorage.getItem('allProducts')) || [];
+        const list = document.getElementById('admin-product-list');
+        const count = document.getElementById('product-count');
+        count.textContent = products.length;
+        if (products.length === 0) {
+            list.innerHTML = '<p>No products yet.</p>';
+            return;
+        }
+        list.innerHTML = products.map((p, i) => `
+            <div class="admin-product-item">
+                <img src="${p.image.startsWith('data:') ? p.image : p.image}" alt="${p.name}">
+                <div>
+                    <strong>${p.name}</strong><br>
+                    ${p.price.toLocaleString()} FRW
+                    ${p.desc ? '<br><small>' + p.desc + '</small>' : ''}
+                </div>
+                <button onclick="deleteProduct(${i})" class="delete-btn">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    function deleteProduct(index) {
+        if (confirm("Delete product?")) {
+            let products = JSON.parse(localStorage.getItem('allProducts')) || [];
+            products.splice(index, 1);
+            localStorage.setItem('allProducts', JSON.stringify(products));
+            loadAdminProducts();
+        }
+    }
+
+    function loadInbox() {
+        let messages = JSON.parse(localStorage.getItem('inboxMessages')) || [];
+        messages.forEach(m => { if (typeof m.read === 'undefined') m.read = false; });
+        localStorage.setItem('inboxMessages', JSON.stringify(messages)); // Migrate old data
+        
+        const list = document.getElementById('admin-message-list');
+        const count = document.getElementById('message-count');
+        
+        count.textContent = messages.length;
+        
+        if (messages.length === 0) {
+            list.innerHTML = '<p>No messages yet.</p>';
+            return;
+        }
+        
+        list.innerHTML = messages.map((m, i) => {
+            const status = m.read ? 'Read' : 'Unread';
+            const statusColor = m.read ? '#27ae60' : '#e74c3c';
+            const repliesHTML = (m.replies || []).map(r => `
+                <div class="reply-item">
+                    <strong>Reply:</strong> ${r.text}
+                    <small>${r.date}</small>
+                </div>
+            `).join('');
+            
+            return `
+                <div class="admin-message-item" data-id="${m.id}" style="border-left:4px solid ${statusColor};">
+                    <div class="message-header">
+                        <strong>From: ${m.name} (${m.email})</strong>
+                        <small>${m.date} • <span style="color:${statusColor};">${status}</span></small>
+                    </div>
+                    <div class="message-text">${m.message}</div>
+                    
+                    ${repliesHTML ? `<div class="replies-container">${repliesHTML}</div>` : ''}
+                    
+                    <div class="reply-form" style="display:none;" id="reply-form-${m.id}">
+                        <textarea id="reply-text-${m.id}" placeholder="Reply..."></textarea>
+                        <button class="reply-btn" onclick="sendReply(${m.id})">Send</button>
+                    </div>
+                    
+                    <div style="margin-top:1rem;">
+                        <button onclick="toggleReplyForm(${m.id})" class="reply-btn" style="background:#2ecc71;">
+                            Reply
+                        </button>
+                        <button onclick="toggleRead(${i})" class="reply-btn" style="background:${m.read ? '#e74c3c' : '#27ae60'}; margin-left:10px;">
+                            Mark ${m.read ? 'Unread' : 'Read'}
+                        </button>
+                        <button onclick="deleteMessage(${i})" class="delete-btn" style="margin-left:10px;">Delete</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function toggleReplyForm(messageId) {
+        const form = document.getElementById(`reply-form-${messageId}`);
+        form.style.display = form.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    function sendReply(messageId) {
+        const textArea = document.getElementById(`reply-text-${messageId}`);
+        const replyText = textArea.value.trim();
+        
+        if (!replyText) return alert("Write a reply");
+        
+        let messages = JSON.parse(localStorage.getItem('inboxMessages')) || [];
+        const msgIndex = messages.findIndex(m => m.id === messageId);
+        
+        if (msgIndex === -1) return;
+        
+        if (!messages[msgIndex].replies) messages[msgIndex].replies = [];
+        messages[msgIndex].replies.push({
+            text: replyText,
+            date: new Date().toLocaleString()
+        });
+        
+        // Simulate email notification
+        simulateEmailNotification(messages[msgIndex].email, replyText);
+        
+        localStorage.setItem('inboxMessages', JSON.stringify(messages));
+        
+        textArea.value = '';
+        toggleReplyForm(messageId);
+        loadInbox();
+    }
+
+    function simulateEmailNotification(toEmail, replyText) {
+        // Simulate sending email (in real app, use backend)
+        console.log(`Email sent to ${toEmail}: Your inquiry has a reply: "${replyText}"`);
+        alert(`Email notification simulated to ${toEmail}! Check console for details.`);
+    }
+
+    function toggleRead(index) {
+        let messages = JSON.parse(localStorage.getItem('inboxMessages')) || [];
+        messages[index].read = !messages[index].read;
+        localStorage.setItem('inboxMessages', JSON.stringify(messages));
+        loadInbox();
+    }
+
+    function deleteMessage(index) {
+        if (confirm("Delete message and replies?")) {
+            let messages = JSON.parse(localStorage.getItem('inboxMessages')) || [];
+            messages.splice(index, 1);
+            localStorage.setItem('inboxMessages', JSON.stringify(messages));
+            loadInbox();
+        }
+    }
+</script>
+<footer class="footer">
+    <p>© 2026 Mama Bebe Shop • Kigali, Rwanda</p>
+    <p>Contact: +250 79 33 555 19 • geofreyimanirambona@gmail.com</p>
+            <marquee behavior="" direction="">mama bebe shop we are happy for you enjoy your day's with us!!</marquee>
+</footer>
+</body>
+</html

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="img/jpg" href="download (1).jpg">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+         <img src="download.jpg" alt="mama bebe shop" class="logo"/>
+         <h1><a href="index.html">Mama Bebe Shop</a></h1>
+        </div>
+        <nav>
+            <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="contact.html">Contact</a>
+    </nav> 
+        </nav>
+    </header>
+    <section class="hero">
+    <div class="hero-content">
+        <h2>Quality Electronics at Unbeatable Prices</h2>
+        <p>Phones • Laptops • Accessories • and more</p>
+        <a href="products.html" class="cta-button">Shop Now →</a>
+    </div>
+</section>
+<section class="featured-products">
+    <h2>Featured Products</h2>
+    
+    <div class="search-container">
+        <input type="search" id="search" placeholder=" 🔍  Search products..." oninput="filterProducts()"/>
+        <section class="featured-products"><h2>Featured Products</h2>...</section>
+    </div>
+        <div class="products-grid" id="products-grid">
+        
+        <div class="product-card">
+            <div class="product-image-wrapper">
+                <img src="download (1).jpg" alt="Smartphone X" loading="lazy"/>
+            </div>
+<div class="product-info">
+                <h3>Smartphone X</h3>
+                <p class="price">1,000 FRW</p>
+                <button class="add-to-cart" onclick="addToCart('Smartphone X', 1000, 'download (1).jpg')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+               <div class="product-card">
+            <div class="product-image-wrapper">
+                <img src="download (2).jpg" alt="Laptop Pro" loading="lazy"/>
+            </div>
+            <div class="product-info">
+                <h3>Laptop Pro 15"</h3>
+                <p class="price">8,000 FRW</p>
+                <button class="add-to-cart" onclick="addToCart('Laptop Pro 15', 8000, 'download (2).jpg')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-image-wrapper">
+                <img src="download (3).jpg" alt="Wireless Headphones" loading="lazy"/>
+            </div>
+            <div class="product-info">
+                <h3>Wireless Headphones</h3>
+                <p class="price">4,000 FRW</p>
+                <button class="add-to-cart" onclick="addToCart('Wireless Headphones', 4000, 'download (3).jpg')">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        </section>
+
+<footer class="footer">
+    <p>© 2026 Mama Bebe Shop • Kigali, Rwanda</p>
+    <p>Contact: +250 79 33 555 19 • geofreyimanirambona@gmail.com</p>
+            <marquee behavior="" direction="">mama bebe shop we are happy for you enjoy your day's with us!!</marquee>
+        
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
